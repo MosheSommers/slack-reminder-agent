@@ -1,0 +1,18 @@
+{
+  "name": "reminder-agent",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "WRANGLER_REGISTRY_PATH=.wrangler/registry node --experimental-strip-types --test test/*.mjs",
+    "dev": "WRANGLER_REGISTRY_PATH=.wrangler/registry wrangler dev --local --test-scheduled",
+    "migrate": "wrangler d1 migrations apply DB --local",
+    "check": "tsc --noEmit --strict --target es2022 --module esnext --skipLibCheck src/index.ts"
+  },
+  "dependencies": {
+    "wrangler": "^4.159.0"
+  },
+  "devDependencies": {
+    "prettier": "^3.10.3",
+    "typescript": "^5.9.3"
+  }
+}
